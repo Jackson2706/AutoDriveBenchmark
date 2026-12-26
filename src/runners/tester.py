@@ -3,76 +3,195 @@ import os
 
 from src.envs.factory import make_env
 from src.algorithms.factory import make_algorithm
+import csv
+import numpy as np
+
+from pathlib import Path
+from datetime import datetime
 
 current_path = os.path.relpath(__file__)
 
 
+
 def test(config):
 
+    # Load configuration
     runtime = config["runtime"]
+
     seed = runtime["seed"]
     max_steps = runtime["max_steps"]
+    num_episodes = runtime.get("num_episodes", 10)
 
-    env_type = config["environment"].get("env_type", "standard")
-    is_multi_agent = env_type == "multi_agent"
+    env_type = config["environment"].get(
+        "env_type", "standard"
+    )
+
+    # Preserve existing multi-agent testing
+    if env_type == "multi_agent":
+        return test_multi_agent(config)
+
+    if num_episodes <= 0 or max_steps <= 0:
+        raise ValueError(
+            f"File: {current_path}|"
+            f"Invalid evaluation configuration."
+        )
 
     # Initialize environment and algorithm
     algorithm = make_algorithm(config["algorithm"])
     env = make_env(config["environment"])
 
-    try:
+    episode_results = []
 
-        obs, info = env.reset(seed=seed)
+    try:
 
         print(
             f"File: {current_path}|"
-            f"Started testing|Seed: {seed}|"
+            f"Started testing|"
+            f"Episodes: {num_episodes}|"
             f"Max Steps: {max_steps}"
         )
 
-        for step in range(max_steps):
+        for episode in range(num_episodes):
 
-            # Generate actions
-            if is_multi_agent:
-                action = {
-                    agent_id: algorithm.predict(obs[agent_id])
-                    for agent_id in env.agents
-                }
-            else:
+            obs, info = env.reset(seed=seed)
+
+            episode_reward = 0.0
+            episode_cost = 0.0
+            episode_steps = 0
+            success = False
+
+            for step in range(max_steps):
+
                 action = algorithm.predict(obs)
 
-            # Execute simulation
-            obs, reward, terminated, truncated, info = (
-                env.step(action)
+                obs, reward, terminated, truncated, info = (
+                    env.step(action)
+                )
+
+                # Accumulate evaluation metrics
+                episode_reward += float(reward)
+                episode_cost += float(info["cost"])
+                episode_steps += 1
+
+                success = bool(info["arrive_dest"])
+
+                if terminated or truncated:
+                    break
+
+            # Store episode results
+            result = {
+                "episode": episode + 1,
+                "seed": seed,
+                "steps": episode_steps,
+                "reward": episode_reward,
+                "cost": episode_cost,
+                "success": int(success)
+            }
+
+            episode_results.append(result)
+
+            print(
+                f"File: {current_path}|"
+                f"Episode: {episode + 1}/{num_episodes}|"
+                f"Reward: {episode_reward:.4f}|"
+                f"Cost: {episode_cost:.4f}|"
+                f"Success: {success}|"
+                f"Steps: {episode_steps}"
             )
-
-            if step % 20 == 0:
-                print(
-                    f"File: {current_path}|"
-                    f"Step: {step}|Reward: {reward}"
-                )
-
-            # Check termination
-            if is_multi_agent:
-                done = (
-                    terminated.get("__all__", False)
-                    or truncated.get("__all__", False)
-                    or len(env.agents) == 0
-                )
-            else:
-                done = terminated or truncated
-
-            if done:
-                print(
-                    f"File: {current_path}|"
-                    f"Episode finished|Step: {step}"
-                )
-                break
 
     finally:
 
         env.close()
 
-        print(
-            f"File: {current_path}|Environment closed."
+    # Collect evaluation results
+    rewards = [r["reward"] for r in episode_results]
+    costs = [r["cost"] for r in episode_results]
+    successes = [r["success"] for r in episode_results]
+    steps = [r["steps"] for r in episode_results]
+
+    # Calculate final metrics
+    summary = {
+        "algorithm": config["algorithm"]["name"],
+        "environment": config["environment"]["name"],
+        "num_episodes": num_episodes,
+        "reward_mean": float(np.mean(rewards)),
+        "reward_std": float(np.std(rewards)),
+        "cost_mean": float(np.mean(costs)),
+        "cost_std": float(np.std(costs)),
+        "arrival_rate": float(np.mean(successes)),
+        "steps_mean": float(np.mean(steps))
+    }
+
+    # Create result directory
+    simulation_name = config["simulation"]["name"]
+    timestamp = datetime.now().strftime(
+        "%Y%m%d_%H%M%S_%f"
+    )
+
+    result_dir = (
+        Path("results")
+        / simulation_name
+        / timestamp
+    )
+
+    result_dir.mkdir(parents=True, exist_ok=True)
+
+    # Save episode results
+    save_csv(
+        result_dir / "episodes.csv",
+        episode_results
+    )
+
+    # Save summary results
+    save_csv(
+        result_dir / "summary.csv",
+        [summary]
+    )
+
+    # Print final evaluation results
+    print(
+        f"File: {current_path}|"
+        f"Evaluation completed"
+    )
+
+    print(
+        f"File: {current_path}|"
+        f"Average Reward Return: "
+        f"{summary['reward_mean']:.4f} ± "
+        f"{summary['reward_std']:.4f}"
+    )
+
+    print(
+        f"File: {current_path}|"
+        f"Average Cost Return: "
+        f"{summary['cost_mean']:.4f} ± "
+        f"{summary['cost_std']:.4f}"
+    )
+
+    print(
+        f"File: {current_path}|"
+        f"Arrival Rate: "
+        f"{summary['arrival_rate']:.2%}"
+    )
+
+    print(
+        f"File: {current_path}|"
+        f"Results saved: {result_dir}"
+    )
+
+    return summary
+
+
+def save_csv(file_path, records):
+
+    with open(
+        file_path, "w", newline="", encoding="utf-8"
+    ) as file:
+
+        writer = csv.DictWriter(
+            file,
+            fieldnames=list(records[0].keys())
         )
+
+        writer.writeheader()
+        writer.writerows(records)
