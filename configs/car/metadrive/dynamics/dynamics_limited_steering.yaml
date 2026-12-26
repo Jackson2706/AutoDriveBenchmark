@@ -1,0 +1,34 @@
+environment:
+  domain: car
+  simulator: metadrive
+  name: dynamics_limited_steering
+  env_type: dynamics
+
+  parameters:
+    map_config:
+      type: block_sequence
+      config: "SSSSS"
+      lane_num: 3
+      lane_width: 3.5
+
+    use_render: true
+    traffic_density: 0.0
+    random_traffic: false
+    accident_prob: 0.0
+    random_agent_model: false
+    random_lane_num: false
+    random_lane_width: false
+    num_scenarios: 1
+    start_seed: 0
+
+    random_dynamics:
+      mass: [1200, 1200]
+      wheel_friction: [0.9, 0.9]
+      max_engine_force: [800, 800]
+      max_brake_force: [130, 130]
+      max_steering: [20, 20]
+
+runtime:
+  seed: 0
+  max_steps: 1000
+  action: [0.0, 0.3]
