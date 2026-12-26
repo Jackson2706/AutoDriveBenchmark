@@ -1,11 +1,14 @@
-
 environment:
   domain: car
   simulator: metadrive
-  name: straight
+  name: exit_ramp
 
   parameters:
-    map: "S"
+    map_config:
+      type: block_sequence
+      config: "R"
+      lane_num: 3
+      lane_width: 3.5
     use_render: true
     traffic_density: 0.0
     accident_prob: 0.0
