@@ -1,0 +1,6 @@
+algorithm:
+  name: fixed_action
+  type: baseline
+
+  parameters:
+    action: [0.0, 0.3]
