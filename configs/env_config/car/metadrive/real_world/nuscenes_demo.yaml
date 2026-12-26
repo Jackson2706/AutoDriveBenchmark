@@ -1,0 +1,17 @@
+environment:
+  domain: car
+  simulator: metadrive
+  name: nuscenes_demo
+  env_type: scenario
+  dataset: nuscenes
+
+  parameters:
+    use_render: true
+    start_scenario_index: 0
+    num_scenarios: 1
+    reactive_traffic: true
+
+runtime:
+  seed: 0
+  max_steps: 1000
+  action: [0.0, 0.3]

@@ -55,6 +55,17 @@ def make_env(env_config):
 
                 env = env_classes[scenario](parameter)
 
+            elif env_type == 'scenario':
+                from metadrive.envs.scenario_env import ScenarioEnv
+                from metadrive.engine.asset_loader import AssetLoader
+
+                dataset = env_config["dataset"]
+                parameter = parameter.copy()
+                parameter["data_directory"] = AssetLoader.file_path(
+                    dataset,
+                    unix_style=False
+                )
+                env = ScenarioEnv(parameter)
             else:
                 raise ValueError(
                     f"File: {current_path}|Domain: {domain}|Simulator: {simulator}| Unsupported Env Type: {env_type}."
