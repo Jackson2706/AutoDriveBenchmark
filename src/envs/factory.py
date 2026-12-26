@@ -7,11 +7,31 @@ def make_env(env_config):
     simulator = env_config["simulator"]
     name = env_config["name"]
     parameter = env_config["parameters"]
+    env_type = env_config.get("env_type", "standard")
 
     if domain == "car":
         if simulator == "metadrive":
-            from metadrive import MetaDriveEnv
-            env = MetaDriveEnv(parameter)
+            if env_type == "standard":
+                from metadrive import MetaDriveEnv
+                env = MetaDriveEnv(parameter)
+
+            elif env_type == "safety":
+                from metadrive import SafeMetaDriveEnv
+                env = SafeMetaDriveEnv(parameter)
+
+            elif env_type == "dynamics":
+                from metadrive.envs.varying_dynamics_env import VaryingDynamicsEnv
+                # Convert YAML lists to Python tuples
+                for key, value in parameter.get("random_dynamics", {}).items():
+                    if isinstance(value, list):
+                        parameter["random_dynamics"][key] = tuple(value)
+                env = VaryingDynamicsEnv(parameter)
+
+
+            else:
+                raise ValueError(
+                    f"File: {current_path}|Domain: {domain}|Simuator: {simulator}| Unsupported Env Type: {env_type}."
+                )
 
         else:
             raise ValueError(
@@ -22,5 +42,9 @@ def make_env(env_config):
         raise ValueError(
             f"File: {current_path}|Unsupported domain: {domain}."
         )
-    print(f"File: {current_path}|Created environment: {domain}/{simulator}/{name}")
+    print(
+            f"File: {__file__}|"
+            f"Created environment: {domain}/{simulator}/{name}|"
+            f"Class: {type(env).__name__}"
+        )    
     return env
