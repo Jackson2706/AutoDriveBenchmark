@@ -21,17 +21,33 @@ def main():
     print("---Configuation---")
     pprint(config)
 
+    # Runable configuration
+    runtime = config["runtime"]
+    seed = runtime["seed"]
+    max_steps = runtime["max_steps"]
+    action = runtime["action"]
+
     # Create environment
     env = make_env(config["environment"])
 
     try:
-
-        print("Environment type:", type(env).__name__)
+        obs, info = env.reset(seed=seed)
         print("Observation space:", env.observation_space)
         print("Action space:", env.action_space)
+        print("Initial observation:", obs.shape)
 
+        for step in range(max_steps):
+            obs, reward, terminated, truncated, info = (
+                env.step(actions=action)
+            )
+
+            if step % 20 == 0:
+                print(f"Simuation step: {step}")
+
+            if terminated or truncated:
+                print("Eposode finished.")
+                break
     finally:
-
         env.close()
 
 
