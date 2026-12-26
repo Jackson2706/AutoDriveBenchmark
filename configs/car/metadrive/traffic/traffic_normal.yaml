@@ -1,0 +1,24 @@
+environment:
+  domain: car
+  simulator: metadrive
+  name: traffic_normal
+
+  parameters:
+    map_config:
+      type: block_sequence
+      config: "SSSSS"
+      lane_num: 3
+      lane_width: 3.5
+
+    use_render: true
+    traffic_density: 0.1
+    traffic_mode: trigger
+    random_traffic: false
+    accident_prob: 0.0
+    num_scenarios: 1
+    start_seed: 0
+
+runtime:
+  seed: 0
+  max_steps: 1000
+  action: [0.0, 0.3]
