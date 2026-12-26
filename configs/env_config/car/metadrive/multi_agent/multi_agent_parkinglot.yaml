@@ -13,9 +13,3 @@ environment:
     num_scenarios: 1
     start_seed: 0
     horizon: 1000
-runtime:
-  seed: 0
-  max_steps: 1000
-  action:
-  - 0.0
-  - 0.3

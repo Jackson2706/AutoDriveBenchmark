@@ -27,8 +27,3 @@ environment:
       max_engine_force: [400, 400]
       max_brake_force: [130, 130]
       max_steering: [40, 40]
-
-runtime:
-  seed: 0
-  max_steps: 1000
-  action: [0.0, 0.3]

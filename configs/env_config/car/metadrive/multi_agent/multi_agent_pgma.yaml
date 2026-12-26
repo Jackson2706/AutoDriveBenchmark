@@ -14,9 +14,3 @@ environment:
     start_seed: 0
     horizon: 1000
     map: SSSSS
-runtime:
-  seed: 0
-  max_steps: 1000
-  action:
-  - 0.0
-  - 0.3

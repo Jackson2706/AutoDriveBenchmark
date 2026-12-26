@@ -17,8 +17,3 @@ environment:
     accident_prob: 0.0
     num_scenarios: 1
     start_seed: 0
-
-runtime:
-  seed: 0
-  max_steps: 1000
-  action: [0.0, 0.3]
