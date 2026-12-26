@@ -27,10 +27,37 @@ def make_env(env_config):
                         parameter["random_dynamics"][key] = tuple(value)
                 env = VaryingDynamicsEnv(parameter)
 
+            elif env_type == "multi_agent":
+                from metadrive import (
+                    MultiAgentMetaDrive,
+                    MultiAgentRoundaboutEnv,
+                    MultiAgentIntersectionEnv,
+                    MultiAgentTollgateEnv,
+                    MultiAgentBottleneckEnv,
+                    MultiAgentParkingLotEnv
+                )
+
+                env_classes = {
+                    "pgma": MultiAgentMetaDrive,
+                    "roundabout": MultiAgentRoundaboutEnv,
+                    "intersection": MultiAgentIntersectionEnv,
+                    "tollgate": MultiAgentTollgateEnv,
+                    "bottleneck": MultiAgentBottleneckEnv,
+                    "parkinglot": MultiAgentParkingLotEnv
+                }
+
+                scenario = env_config["scenario"]
+
+                if scenario not in env_classes:
+                    raise ValueError(
+                        f"File: {current_path}|Domain: {domain}|Simulator: {simulator}|Env Type: {env_type}| Unspoorted scenario: {scenario}."
+                    )
+
+                env = env_classes[scenario](parameter)
 
             else:
                 raise ValueError(
-                    f"File: {current_path}|Domain: {domain}|Simuator: {simulator}| Unsupported Env Type: {env_type}."
+                    f"File: {current_path}|Domain: {domain}|Simulator: {simulator}| Unsupported Env Type: {env_type}."
                 )
 
         else:

@@ -28,23 +28,43 @@ def main():
     action = runtime["action"]
 
     # Create environment
+    env_type = config["environment"].get(
+        "env_type", "standard"
+    )
+    is_multi_agent = env_type == "multi_agent"
     env = make_env(config["environment"])
 
     try:
         obs, info = env.reset(seed=seed)
-        print("Observation space:", env.observation_space)
-        print("Action space:", env.action_space)
-        print("Initial observation:", obs.shape)
 
         for step in range(max_steps):
+
+            if is_multi_agent:
+                actions = {
+                    agent_id: action.copy()
+                    for agent_id in env.agents.keys()
+                }
+            else:
+                actions = action
             obs, reward, terminated, truncated, info = (
-                env.step(actions=action)
+                env.step(actions=actions)
             )
 
             if step % 20 == 0:
                 print(f"Simuation step: {step}")
 
-            if terminated or truncated:
+                if is_multi_agent:
+                    print("Active agents: ", len(env.agents))
+
+            if is_multi_agent:
+                done = (
+                    terminated.get("__all__", False)
+                    or truncated.get("__all__", False)
+                    or len(env.agents) == 0
+                )
+            else:
+                done = terminated or truncated
+            if done:
                 print("Eposode finished.")
                 break
     finally:

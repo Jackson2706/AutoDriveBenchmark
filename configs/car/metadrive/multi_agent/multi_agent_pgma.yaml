@@ -1,0 +1,22 @@
+environment:
+  domain: car
+  simulator: metadrive
+  name: multi_agent_pgma
+  env_type: multi_agent
+  scenario: pgma
+  parameters:
+    use_render: true
+    num_agents: 4
+    allow_respawn: false
+    traffic_density: 0.0
+    accident_prob: 0.0
+    num_scenarios: 1
+    start_seed: 0
+    horizon: 1000
+    map: SSSSS
+runtime:
+  seed: 0
+  max_steps: 1000
+  action:
+  - 0.0
+  - 0.3
