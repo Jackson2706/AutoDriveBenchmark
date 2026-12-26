@@ -1,35 +1,23 @@
+import argparse
+from pprint import pprint
+from src.utils.config import load_config
 
-from metadrive import MetaDriveEnv
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="AutoDriveBenchmark"
+    )
+    parser.add_argument(
+        "--config",
+        type=str,
+        required=True,
+        help="Path to the configuration file"
+    )
+
+    args = parser.parse_args()
+    config = load_config(args.config)
+    pprint(config)
 
 
-env = MetaDriveEnv({
-    "use_render": False,
-    "map": "S",
-    "traffic_density": 0.0,
-})
-
-try:
-    obs, info = env.reset(seed=0)
-
-    for step in range(100):
-
-        obs, reward, terminated, truncated, info = (
-            env.step([0.0, 0.5])
-        )
-
-        vehicle = env.agent
-        print(obs)
-        # print(vehicle, dir(vehicle))
-        break
-        # print(
-        #     "Step:", step,
-        #     "Position:", vehicle.position,
-        #     "Speed:", vehicle.speed,
-        #     "Heading:", vehicle.heading_theta,
-        # )
-
-        if terminated or truncated:
-            break
-
-finally:
-    env.close()
+if __name__ == "__main__":
+    main()
