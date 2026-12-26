@@ -1,0 +1,11 @@
+# Shared benchmark | learning and checkpoint support pending.
+simulation:
+  name: multimodal_validation
+  environment_config: ../../../../env_config/car/metadrive/multimodal/validation.yaml
+  methods_config: methods.yaml
+runtime:
+  seed: 2000
+  max_steps: 3000
+  scenario_seed_mode: sequential
+  num_episodes: 100
+  checkpoint: best

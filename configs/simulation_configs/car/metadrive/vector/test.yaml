@@ -1,0 +1,11 @@
+# Shared benchmark | learning and checkpoint support pending.
+simulation:
+  name: vector_test
+  environment_config: ../../../../env_config/car/metadrive/vector/test.yaml
+  methods_config: methods.yaml
+runtime:
+  seed: 0
+  max_steps: 3000
+  scenario_seed_mode: sequential
+  num_episodes: 200
+  checkpoint: best

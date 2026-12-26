@@ -1,0 +1,62 @@
+# MetaDrive 0.5.0 | camera benchmark v1
+# TEMPLATE: factory must resolve RGBCamera to the Python class.
+# Do not run until the observation adapter is ready.
+environment:
+  name: camera_test
+  domain: car
+  simulator: metadrive
+  env_type: safety
+  parameters:
+    use_render: false
+    horizon: 3000
+    decision_repeat: 5
+    num_scenarios: 200
+    start_seed: 0
+    map_config:
+      type: block_num
+      config: 5
+      lane_num: 3
+      lane_width: 3.5
+    random_lane_width: true
+    random_lane_num: true
+    random_agent_model: false
+    random_spawn_lane_index: true
+    traffic_density: 0.2
+    traffic_mode: respawn
+    random_traffic: false
+    accident_prob: 0.2
+    image_observation: true
+    discrete_action: false
+    vehicle_config:
+      # Retained sensor settings; native image observation does not expose LiDAR.
+      lidar:
+        num_lasers: 240
+        distance: 50
+        num_others: 0
+        gaussian_noise: 0.0
+        dropout_prob: 0.0
+      image_source: rgb_camera
+    crash_vehicle_done: false
+    crash_object_done: false
+    out_of_road_done: true
+    out_of_route_done: false
+    on_continuous_line_done: true
+    on_broken_line_done: false
+    driving_reward: 1.0
+    speed_reward: 0.1
+    success_reward: 10.0
+    out_of_road_penalty: 5.0
+    crash_vehicle_penalty: 5.0
+    crash_object_penalty: 5.0
+    use_lateral_reward: false
+    crash_vehicle_cost: 1.0
+    crash_object_cost: 1.0
+    out_of_road_cost: 1.0
+    norm_pixel: false
+    stack_size: 3
+    image_on_cuda: false
+    sensors:
+      rgb_camera:
+      - RGBCamera
+      - 256
+      - 128

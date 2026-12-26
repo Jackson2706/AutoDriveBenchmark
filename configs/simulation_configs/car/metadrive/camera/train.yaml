@@ -1,0 +1,11 @@
+# Shared benchmark | learning and checkpoint support pending.
+simulation:
+  name: camera_train
+  environment_config: ../../../../env_config/car/metadrive/camera/train.yaml
+  methods_config: methods.yaml
+runtime:
+  seed: 1000
+  max_steps: 3000
+  scenario_seed_mode: random
+  total_steps: 4000000
+  validation_config: validation.yaml

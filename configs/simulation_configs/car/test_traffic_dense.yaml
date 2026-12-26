@@ -1,9 +1,0 @@
-simulation:
-  name: test_traffic_dense
-
-  environment_config: "../../env_config/car/metadrive/traffic/traffic_dense.yaml"
-  algorithm_config: "../../algorithm_configs/baseline/fixed_action.yaml"
-
-runtime:
-  seed: 0
-  max_steps: 1000

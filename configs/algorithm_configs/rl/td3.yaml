@@ -1,0 +1,5 @@
+# Placeholder: implementation and hyperparameters pending.
+algorithm:
+  name: td3
+  type: rl
+  parameters: {}

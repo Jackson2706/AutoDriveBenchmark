@@ -1,0 +1,5 @@
+# Placeholder: implementation and hyperparameters pending.
+algorithm:
+  name: sac
+  type: rl
+  parameters: {}

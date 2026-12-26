@@ -1,0 +1,15 @@
+# Paths are relative to this file. Output roots are relative to project root.
+# Learning methods are placeholders until implemented.
+# For a local smoke test, replace methods with the single fixed_action entry.
+methods:
+  - ../../../../algorithm_configs/baseline/fixed_action.yaml
+  # - ../../../../algorithm_configs/rl/ppo.yaml
+  # - ../../../../algorithm_configs/safe_rl/ppo_lag.yaml
+  # - ../../../../algorithm_configs/rl/td3.yaml
+  # - ../../../../algorithm_configs/safe_rl/td3_lag.yaml
+  # - ../../../../algorithm_configs/rl/sac.yaml
+
+training_seeds: [0, 1, 2, 3, 4]
+
+checkpoint_root: checkpoints/car/metadrive/vector/v1
+results_root: results/car/metadrive/vector/v1

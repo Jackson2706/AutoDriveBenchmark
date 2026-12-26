@@ -1,0 +1,5 @@
+# Placeholder: implementation and hyperparameters pending.
+algorithm:
+  name: td3_lag
+  type: safe_rl
+  parameters: {}
