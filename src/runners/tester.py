@@ -51,8 +51,22 @@ def test(config):
             f"Max Steps: {max_steps}"
         )
 
+        scenario_seed_mode = runtime.get(
+            "scenario_seed_mode", "fixed"
+        )
         for episode in range(num_episodes):
+            if scenario_seed_mode == "sequential":
+                episode_seed = seed + episode
 
+            elif scenario_seed_mode == "fixed":
+                episode_seed = seed
+
+            else:
+                raise ValueError(
+                    f"File: {current_path}|"
+                    f"Unsupported scenario seed mode: "
+                    f"{scenario_seed_mode}"
+                )
             obs, info = env.reset(seed=seed)
 
             episode_reward = 0.0
@@ -81,7 +95,8 @@ def test(config):
             # Store episode results
             result = {
                 "episode": episode + 1,
-                "seed": seed,
+                "seed": episode_seed,
+                "training_seed": runtime.get("training_seed", 0),
                 "steps": episode_steps,
                 "reward": episode_reward,
                 "cost": episode_cost,
