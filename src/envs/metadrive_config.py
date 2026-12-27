@@ -21,13 +21,26 @@ def prepare_metadrive_parameters(parameters):
                 *specification[1:]
             )
 
-    # Resolve custom observation
-    if parameters.get("agent_observation") == "LidarRGBObservation":
+    # Resolve custom observation classes
+    observation_name = parameters.get("agent_observation")
+
+    if observation_name in [
+        "CameraStateObservation",
+        "LidarRGBObservation",
+    ]:
 
         from src.envs.metadrive_observation import (
-            LidarRGBObservation
+            CameraStateObservation,
+            LidarRGBObservation,
         )
 
-        parameters["agent_observation"] = LidarRGBObservation
+        observation_classes = {
+            "CameraStateObservation": CameraStateObservation,
+            "LidarRGBObservation": LidarRGBObservation,
+        }
+
+        parameters["agent_observation"] = (
+            observation_classes[observation_name]
+        )
 
     return parameters
