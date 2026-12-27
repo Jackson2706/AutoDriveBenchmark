@@ -76,6 +76,15 @@ def make_env(env_config):
                 f"File: {current_path}|Domain: {domain}| Unsupported simulator: {simulator}"
             )
 
+    elif domain == "robotics":
+        if simulator == "safety_gymnasium":
+            from src.envs.safety_gymnasium_env import (
+                make_safety_gymnasium_env
+            )
+            env = make_safety_gymnasium_env(
+                env_config=env_config
+            )
+
     else:
         raise ValueError(
             f"File: {current_path}|Unsupported domain: {domain}."
