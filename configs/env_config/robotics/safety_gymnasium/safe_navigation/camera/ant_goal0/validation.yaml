@@ -1,0 +1,17 @@
+# Safety-Gymnasium2 2.0.0 template; factory and runtime validation pending. Preserve native reward/cost and task settings.
+environment:
+  name: sg_camera_ant_goal0_validation
+  domain: robotics
+  simulator: safety_gymnasium
+  env_type: safe_navigation
+  observation_track: camera
+  scenario_split:
+    start_seed: 2000
+    num_scenarios: 100
+  parameters:
+    env_id: SafetyAntGoal0-v0
+    use_render: false
+    max_episode_steps: 1000
+    config:
+      observe_vision: true
+      observation_flatten: false

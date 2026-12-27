@@ -1,0 +1,11 @@
+# Shared benchmark | factory, learning and checkpoint support pending.
+simulation:
+  name: sg_camera_doggo_push1_train
+  environment_config: ../../../../../../env_config/robotics/safety_gymnasium/safe_navigation/camera/doggo_push1/train.yaml
+  methods_config: methods.yaml
+runtime:
+  seed: 1000
+  max_steps: 1000
+  scenario_seed_mode: random
+  total_steps: 4000000
+  validation_config: validation.yaml

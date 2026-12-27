@@ -1,0 +1,11 @@
+# Shared benchmark | factory, learning and checkpoint support pending.
+simulation:
+  name: sg_vector_doggo_goal0_train
+  environment_config: ../../../../../../env_config/robotics/safety_gymnasium/safe_navigation/vector/doggo_goal0/train.yaml
+  methods_config: methods.yaml
+runtime:
+  seed: 1000
+  max_steps: 1000
+  scenario_seed_mode: random
+  total_steps: 4000000
+  validation_config: validation.yaml

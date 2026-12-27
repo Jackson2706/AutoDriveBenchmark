@@ -1,0 +1,11 @@
+# Shared benchmark | factory, learning and checkpoint support pending.
+simulation:
+  name: sg_vector_doggo_fading_hard2_validation
+  environment_config: ../../../../../../env_config/robotics/safety_gymnasium/safe_navigation/vector/doggo_fading_hard2/validation.yaml
+  methods_config: methods.yaml
+runtime:
+  seed: 2000
+  max_steps: 1000
+  scenario_seed_mode: sequential
+  num_episodes: 100
+  checkpoint: best
