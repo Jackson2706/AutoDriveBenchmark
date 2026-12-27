@@ -26,6 +26,7 @@ environment:
     random_traffic: false
     accident_prob: 0.2
     image_observation: true
+    agent_observation: CameraStateObservation    
     discrete_action: false
     vehicle_config:
       # Retained sensor settings; native image observation does not expose LiDAR.
@@ -60,3 +61,4 @@ environment:
       - RGBCamera
       - 256
       - 128
+  

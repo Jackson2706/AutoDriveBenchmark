@@ -27,6 +27,7 @@ environment:
     random_traffic: false
     accident_prob: 0.2
     image_observation: true
+    agent_observation: LidarRGBObservation
     discrete_action: false
     vehicle_config:
       lidar:
