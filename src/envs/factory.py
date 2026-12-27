@@ -11,6 +11,12 @@ def make_env(env_config):
 
     if domain == "car":
         if simulator == "metadrive":
+            from src.envs.metadrive_config import (
+                prepare_metadrive_parameters
+            )
+            parameter = prepare_metadrive_parameters(
+                env_config["parameters"]
+            )
             if env_type == "standard":
                 from metadrive import MetaDriveEnv
                 env = MetaDriveEnv(parameter)
