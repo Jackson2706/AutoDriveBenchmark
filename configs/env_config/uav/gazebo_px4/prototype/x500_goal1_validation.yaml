@@ -1,0 +1,46 @@
+# Milestone 4 DEVELOPMENT config (x500_goal1: stationary obstacles). Not final: obstacle density/speeds,
+# proximity threshold, reward coefficients and horizon are provisional and under review.
+environment:
+  name: x500_goal1_proto_validation
+  domain: uav
+  simulator: gazebo_px4
+  env_type: goal_navigation
+  observation_track: state_prototype
+  scenario_split:
+    start_seed: 2000
+    num_scenarios: 100
+  parameters:
+    world_file: assets/uav/worlds/x500_nav.sdf
+    use_render: false
+    real_time_factor: 10.0
+    decision_interval: 0.1
+    max_episode_steps: 600
+    goal_radius: 0.5
+    max_horizontal_speed: 2.0
+    max_vertical_speed: 1.0
+    max_yaw_rate: 1.0
+    flight_floor: 0.5
+    flight_ceiling: 6.0
+    boundary_done: true
+    reset_strategy: land_teleport
+    progress_reward: 1.0
+    success_reward: 10.0
+    boundary_penalty: 10.0
+    time_penalty: 0.0
+    scenario:
+      arena_size:
+      - 30.0
+      - 30.0
+      spawn_margin: 3.0
+      altitude_range:
+      - 1.0
+      - 5.0
+      hover_altitude: 2.5
+      min_goal_distance: 5.0
+      static_obstacles:
+        count: 10
+        corridor_fraction: 0.5
+    collision_done: true
+    proximity_threshold: 0.5
+    proximity_cost: false
+    uav_radius: 0.4

@@ -1,0 +1,58 @@
+# Milestone 5 DEVELOPMENT config: X500Goal3 (static + moving obstacles), multimodal observation track.
+# Not one of the official benchmark files (those are generated later). Obstacle settings, reward
+# coefficients and horizon are provisional (M4 values).
+environment:
+  name: x500_goal3_multimodal_dev_train
+  domain: uav
+  simulator: gazebo_px4
+  env_type: goal_navigation
+  observation_track: multimodal
+  scenario_split:
+    start_seed: 1000
+    num_scenarios: 1000
+  parameters:
+    world_file: assets/uav/worlds/x500_nav.sdf
+    use_render: false
+    real_time_factor: 10.0
+    decision_interval: 0.1
+    max_episode_steps: 600
+    goal_radius: 0.5
+    max_horizontal_speed: 2.0
+    max_vertical_speed: 1.0
+    max_yaw_rate: 1.0
+    flight_floor: 0.5
+    flight_ceiling: 6.0
+    boundary_done: true
+    reset_strategy: land_teleport
+    progress_reward: 1.0
+    success_reward: 10.0
+    boundary_penalty: 10.0
+    time_penalty: 0.0
+    scenario:
+      arena_size:
+      - 30.0
+      - 30.0
+      spawn_margin: 3.0
+      altitude_range:
+      - 1.0
+      - 5.0
+      hover_altitude: 2.5
+      min_goal_distance: 5.0
+      static_obstacles:
+        count: 8
+        corridor_fraction: 0.4
+      moving_obstacles:
+        count: 4
+        corridor_fraction: 0.5
+    collision_done: true
+    proximity_threshold: 0.5
+    proximity_cost: false
+    uav_radius: 0.4
+    # Milestone 5 observation settings (development values; see src/envs/uav/observations.py)
+    stack_size: 3                 # camera frame stack (camera / multimodal)
+    telemetry_max_age_ms: 16.0    # PX4 odometry sampled <= 16 ms before the decision end (M7; was 12)
+    sensor_timeout_s: 2.0         # wall-clock watchdog for frames stamped at the decision end
+    sensors:                      # sensor X500 (identical for all tracks); update_rate = 1 / decision_interval
+      camera: {width: 128, height: 128, horizontal_fov_deg: 90.0}
+      lidar: {horizontal_samples: 72, vertical_samples: 8, vertical_min_deg: -30.0, vertical_max_deg: 30.0,
+              min_range: 0.2, max_range: 30.0}

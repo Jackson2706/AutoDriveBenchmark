@@ -1,0 +1,9 @@
+# UAV (X500Goal0-3) fixed-action baseline: the same constant normalized 4-D action every decision,
+# [vx, vy, vz, yaw_rate] in [-1, 1] (world ENU velocity command scaled by the env limits:
+# 0.5 -> 1.0 m/s along world +x, no climb, no yaw). Trivial non-learning reference, analogous to the
+# MetaDrive fixed_action ([steering, throttle] = [0.0, 0.5]); the 2-D MetaDrive action is NOT reused.
+algorithm:
+  name: fixed_action
+  type: baseline
+  parameters:
+    action: [0.5, 0.0, 0.0, 0.0]

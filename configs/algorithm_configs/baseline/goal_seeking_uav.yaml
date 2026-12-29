@@ -1,0 +1,15 @@
+# Reference go-to-goal controller for X500 environment VALIDATION only (not a benchmark method).
+# Obstacle-blind proportional controller on the observation's relative goal (prototype or official
+# tracks). Not privileged (uses only the observation), but not a navigation baseline either.
+# The PRIVILEGED path follower (src/algorithms/baseline/privileged_path_follower.py) reads the full
+# scenario; it is intentionally NOT selectable here and is used only by the validation scripts.
+algorithm:
+  name: goal_seeking
+  type: baseline
+  parameters:
+    kp_horizontal: 0.8
+    kp_vertical: 0.8
+    max_horizontal_speed: 2.0   # must match the env's action scaling
+    max_vertical_speed: 1.0
+    arena_size: [30.0, 30.0]    # official observation de-normalisation (must match the env config)
+    flight_ceiling: 6.0
