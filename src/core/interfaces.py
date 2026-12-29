@@ -1,5 +1,7 @@
 from typing import Protocol, Any
 from gymnasium.spaces import Space
+import numpy as np
+from gymnasium.spaces import Dict as DictSpace
 import torch
 from torch import nn
 from abc import ABC, abstractmethod
@@ -36,6 +38,33 @@ class BaseEncoder(nn.Module, ABC):
     @abstractmethod
     def forward(
         self,
+        observation: torch.Tensor
+    ) -> torch.Tensor:
+        ...
+
+
+class BaseObservationAdapter(ABC):
+    @property
+    @abstractmethod
+    def observation_space(self) -> DictSpace:
+        ...
+
+    @abstractmethod
+    def adapt(
+        self,
+        observation: Any
+    ) -> dict[str, np.ndarray]:
+        ...
+
+class BasePreprocessor(nn.Module, ABC):
+    @property
+    @abstractmethod
+    def output_shape(self) -> tuple[int, ...]:
+        ...
+
+    @abstractmethod
+    def forward(
+        self, 
         observation: torch.Tensor
     ) -> torch.Tensor:
         ...
