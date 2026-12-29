@@ -91,6 +91,15 @@ def make_env(env_config):
                 env_config=env_config
             )
 
+    elif domain == "uav":
+        if simulator == "gazebo_px4":
+            from src.envs.uav.x500_env import X500Env
+            env = X500Env(env_config)
+        else:
+            raise ValueError(
+                f"File: {current_path}|Domain: {domain}| Unsupported simulator: {simulator}"
+            )
+
     else:
         raise ValueError(
             f"File: {current_path}|Unsupported domain: {domain}."
