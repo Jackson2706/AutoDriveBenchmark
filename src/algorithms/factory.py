@@ -17,6 +17,11 @@ def make_algorithm(algo_config):
             from src.algorithms.baseline.fixed_action import FixedAction
             algorithm = FixedAction(parameter)
 
+        elif name == "goal_seeking":
+
+            from src.algorithms.baseline.goal_seeking import GoalSeeking
+            algorithm = GoalSeeking(parameter)
+
         else:
             raise ValueError(
                 f"File: {current_path}|"
