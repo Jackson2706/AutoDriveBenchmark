@@ -5,6 +5,7 @@ from gymnasium.spaces import Dict as DictSpace
 import torch
 from torch import nn
 from abc import ABC, abstractmethod
+from typing import Mapping
 
 class Environment(Protocol):
     observation_space: Space
@@ -66,5 +67,67 @@ class BasePreprocessor(nn.Module, ABC):
     def forward(
         self, 
         observation: torch.Tensor
+    ) -> torch.Tensor:
+        ...
+
+
+class BaseFusion(nn.Module, ABC):
+    @property
+    @abstractmethod
+    def output_dim(self) -> int:
+        ...
+
+    @abstractmethod
+    def forward(
+        self,
+        features: Mapping[str, torch.Tensor]
+    ) -> torch.Tensor:
+        ...
+
+class ActionDistribution(Protocol):
+    def sample(self) -> torch.Tensor:
+        ...
+
+    def log_prob(
+            self,
+            action: torch.Tensor
+    ) -> torch.Tensor:
+        ...
+
+    def entropy(self) -> torch.Tensor:
+        ...
+
+    def deterministic_action(self) -> torch.Tensor:
+        ...
+
+class BaseActor(nn.Module, ABC):
+    @abstractmethod
+    def forward(
+        self,
+        features: torch.Tensor
+    ) -> ActionDistribution:
+        ...
+
+    @abstractmethod
+    def to_env_action(
+        self,
+        action: torch.Tensor
+    ) -> torch.Tensor:
+        ...
+
+class BaseCritic(nn.Module, ABC):
+    @abstractmethod
+    def forward(
+        self,
+        features: torch.Tensor
+    ) -> torch.Tensor:
+        ...
+
+class BaseQCritic(nn.Module, ABC):
+    @abstractmethod
+    def forward(
+        self,
+        features: torch.Tensor,
+        action: torch.Tensor
     ) -> torch.Tensor:
         ...
