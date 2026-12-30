@@ -100,6 +100,15 @@ class ActionDistribution(Protocol):
     def deterministic_action(self) -> torch.Tensor:
         ...
 
+class ReparameterizedActionDistribution(
+    ActionDistribution,
+    Protocol
+):
+
+    def rsample(self) -> torch.Tensor:
+        ...
+
+
 class BaseActor(nn.Module, ABC):
     @abstractmethod
     def forward(
