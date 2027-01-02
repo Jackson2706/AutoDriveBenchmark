@@ -30,7 +30,13 @@ class MLPEncoder(BaseEncoder):
                 nn.Linear(input_dim, hidden_dim)
             )
 
-            layers.append(nn.ReLU())
+            layers.append(
+                nn.LayerNorm(hidden_dim)
+            )
+
+            layers.append(
+                nn.SiLU()
+            )
 
             input_dim = hidden_dim
 
