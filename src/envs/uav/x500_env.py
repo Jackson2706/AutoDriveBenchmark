@@ -50,7 +50,7 @@ import gymnasium as gym
 import hashlib
 import json
 import numpy as np
-
+from src.envs.uav import sensor_model, world_builder
 from src.envs.uav import sensor_model
 from src.envs.uav.observations import SENSORS_FOR_TRACK, TrackObservation
 from src.envs.uav.scenario import check_in_split, generate, scenario_config
@@ -195,7 +195,9 @@ class X500Env(gym.Env):
             raise
 
     def _launch(self):
-        world = (ROOT / self.p["world_file"]).resolve()
+        world = world_builder.ensure_world(
+        ROOT / self.p["world_file"]
+        )
         self._world_name = next(line.split('"')[1] for line in world.read_text().splitlines() if "<world name=" in line)
         marker = self._log("dds_synct.ready")
         marker.write_text("pending\n")

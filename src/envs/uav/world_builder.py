@@ -223,6 +223,19 @@ def generate_world(
 
     return output
 
+def ensure_world(world_path=OUTPUT_WORLD):
+    """Generate the default benchmark world if it is missing."""
+
+    world_path = Path(world_path).resolve()
+
+    if world_path.is_file():
+        return world_path
+
+    if world_path != OUTPUT_WORLD.resolve():
+        raise FileNotFoundError(world_path)
+
+    return generate_world(output=world_path)
+
 
 if __name__ == "__main__":
     path = generate_world()
