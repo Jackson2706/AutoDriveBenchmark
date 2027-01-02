@@ -13,8 +13,8 @@ the decision's end (age 0) and PX4 odometry is at most `telemetry_max_age_ms` ol
 raises SensorTimeoutError instead of returning stale data.
 
 Runs in SafeRL (Python 3.12) with no ROS/Gazebo imports. Gazebo + PX4 + uXRCE-DDS Agent are
-started through scripts/uav/px4_gz.sh, and the ROS 2 / Gazebo-transport sidecar through
-scripts/uav/ros2_env.sh; this class talks to the sidecar over a local socket.
+started through src/envs/uav/px4_gz.sh, and the ROS 2 / Gazebo-transport sidecar through
+src/envs/uav/ros2_env.sh; this class talks to the sidecar over a local socket.
 
 Observation (prototype "state" track; NOT the official Vector track, which adds LiDAR):
     [0:3]  position          PX4 EKF estimate, world ENU [m]
@@ -201,7 +201,7 @@ class X500Env(gym.Env):
         self._world_name = next(line.split('"')[1] for line in world.read_text().splitlines() if "<world name=" in line)
         marker = self._log("dds_synct.ready")
         marker.write_text("pending\n")
-        cmd = ["bash", str(ROOT / "scripts/uav/px4_gz.sh"), "start", "--dds-synct", "0", "--world-file", str(world)]
+        cmd = ["bash", str(ROOT / "src/envs/uav/px4_gz.sh"), "start", "--dds-synct", "0", "--world-file", str(world)]
         if self.vehicle == "x500_adb":
             cmd += ["--models-dir", str(self._models_dir()), "--model", self.vehicle]
         if not self.p["use_render"]:
@@ -221,7 +221,7 @@ class X500Env(gym.Env):
         key = secrets.token_hex(16)
         env = {**os.environ, "ADB_SIDECAR_AUTHKEY": key}
         self._sidecar = subprocess.Popen(
-            ["bash", "-c", "source scripts/uav/ros2_env.sh >/dev/null && exec python3 -u -m src.envs.uav.sidecar.server"],
+            ["bash", "-c", "source src/envs/uav/ros2_env.sh >/dev/null && exec python3 -u -m src.envs.uav.sidecar.server"],
             cwd=ROOT, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
             stderr=self._open_log("sidecar.log"), text=True, start_new_session=True)
         port = None
@@ -289,7 +289,7 @@ class X500Env(gym.Env):
                 self._sidecar.kill()
             self._sidecar = None
         if self._launcher is not None:
-            subprocess.run(["bash", str(ROOT / "scripts/uav/px4_gz.sh"), "stop"], cwd=ROOT,
+            subprocess.run(["bash", str(ROOT / "src/envs/uav/px4_gz.sh"), "stop"], cwd=ROOT,
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
             try:
                 self._launcher.wait(30)

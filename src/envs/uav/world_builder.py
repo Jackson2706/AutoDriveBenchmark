@@ -64,24 +64,19 @@ def configure_coordinates(world):
     set_text(coordinates, "longitude_deg", -4.5)
 
 
+
 def configure_contacts(world):
     """Add ground collision reporting."""
 
     link = world.find("./model[@name='ground_plane']/link")
 
     if link is None:
-        raise ValueError(
-            f"File: {current_path}: ", 
-            "Ground plane link not found"
-        )
+        raise ValueError("Ground plane link not found")
 
     collision = link.find("collision")
 
     if collision is None:
-        raise ValueError(
-            f"File: {current_path}: ", 
-            "Ground plane collision not found"
-        )
+        raise ValueError("Ground plane collision not found")
 
     sensor = ET.SubElement(
         link,
@@ -97,20 +92,6 @@ def configure_contacts(world):
     set_text(contact, "collision", collision.attrib["name"])
     set_text(contact, "topic", CONTACT_TOPIC)
 
-    plugin_name = "gz::sim::systems::Contact"
-
-    if not any(
-        p.get("name") == plugin_name
-        for p in world.findall("plugin")
-    ):
-        ET.SubElement(
-            world,
-            "plugin",
-            {
-                "filename": "gz-sim-contact-system",
-                "name": plugin_name,
-            },
-        )
 
 
 def add_visual_model(world, name, pose, size, color):
